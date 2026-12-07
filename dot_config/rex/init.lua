@@ -6,6 +6,11 @@ amber.setup({
   },
 })
 
+-- Worktree switch/create and removal pickers.
+require("worktrunk-native").setup()
+rex.bind("ctrl+b>g", "worktree")
+rex.bind("ctrl+b>d", "worktree_remove")
+
 for key, direction in pairs({ h = 'left', j = 'down', k = 'up', l = 'right' }) do
   rex.bind('ctrl+' .. key, 'smart_splits_focus', { direction = direction, key = 'ctrl+' .. key })
   rex.bind('alt+' .. key, 'smart_splits_resize', { direction = direction, key = 'alt+' .. key })
